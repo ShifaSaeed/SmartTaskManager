@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1>Smart Task Manager</h1>
+                <p>Manage your daily tasks efficiently.</p>
+            </div>
+            <span class="status">● System Online</span>
+        </header>
+
+        <section class="task-form">
+            <h2>Add New Task</h2>
+            <div class="input-group">
+                <input type="text" id="taskInput"
+                    placeholder="Enter your task...">
+                <button id="addTaskBtn">Add Task</button>
+            </div>
+        </section>
+
+        <section class="task-section">
+            <h2>My Tasks</h2>
+            <div id="taskList">
+                <p class="empty">No tasks yet. Add your first task!</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Smart Task Manager | DevOps Project</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
