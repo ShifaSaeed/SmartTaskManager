@@ -2,29 +2,34 @@
 pipeline {
     agent any
 
+    environment {
+        POSTGRES_DB = 'smarttaskdb'
+        POSTGRES_USER = 'smarttaskuser'
+        POSTGRES_PASSWORD = 'ci_test_password'
+    }
+
     stages {
         stage('Validate Docker Compose') {
             steps {
-                echo 'Checking Docker Compose configuration...'
-                sh 'docker compose -f docker-compose.yml config --quiet'
+                echo 'Validating Docker Compose...'
+                sh 'docker compose config --quiet'
             }
         }
 
         stage('Build Docker Images') {
             steps {
-                echo 'Building all application images...'
-                sh 'docker compose -f docker-compose.yml build'
+                echo 'Building application images...'
+                sh 'docker compose build'
             }
         }
     }
 
     post {
         success {
-            echo 'SUCCESS: All Docker images built successfully!'
+            echo 'SUCCESS: Build completed!'
         }
-
         failure {
-            echo 'FAILED: Please check the pipeline logs.'
+            echo 'FAILED: Check console output.'
         }
     }
 }
